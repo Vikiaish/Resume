@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Analytics Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-logo">
+        <i class="fas fa-chart-line"></i>
+        <span>Analytics</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#overview" class="nav-item active"><i class="fas fa-th-large"></i><span>Overview</span></a>
+      <a href="#followers" class="nav-item"><i class="fas fa-users"></i><span>Followers</span></a>
+      <a href="#engagement" class="nav-item"><i class="fas fa-fire"></i><span>Engagement</span></a>
+      <a href="#posts" class="nav-item"><i class="fas fa-images"></i><span>Posts</span></a>
+      <a href="#platforms" class="nav-item"><i class="fas fa-globe"></i><span>Platforms</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-avatar">
+        <i class="fas fa-user-circle"></i>
+        <div>
+          <p class="user-name">Vikas Autade</p>
+          <p class="user-role">Admin</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <div class="page-title">
+          <h1>Social Media Dashboard</h1>
+          <p>Last updated: March 29, 2026</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="date-range">
+          <i class="fas fa-calendar-alt"></i>
+          <select id="dateRange">
+            <option value="7">Last 7 Days</option>
+            <option value="30" selected>Last 30 Days</option>
+            <option value="90">Last 90 Days</option>
+            <option value="365">Last Year</option>
+          </select>
+        </div>
+        <button class="btn-export"><i class="fas fa-download"></i> Export</button>
+        <div class="notif-icon"><i class="fas fa-bell"></i><span class="badge">3</span></div>
+      </div>
+    </header>
+
+    <!-- Content Area -->
+    <div class="content-area">
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid" id="overview">
+        <div class="kpi-card kpi-instagram">
+          <div class="kpi-icon"><i class="fab fa-instagram"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">Instagram Followers</p>
+            <h2 class="kpi-value" data-target="124500">0</h2>
+            <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 8.2% this month</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-twitter">
+          <div class="kpi-icon"><i class="fab fa-twitter"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">Twitter Followers</p>
+            <h2 class="kpi-value" data-target="87300">0</h2>
+            <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 5.1% this month</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-facebook">
+          <div class="kpi-icon"><i class="fab fa-facebook-f"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">Facebook Likes</p>
+            <h2 class="kpi-value" data-target="213800">0</h2>
+            <span class="kpi-change negative"><i class="fas fa-arrow-down"></i> 1.3% this month</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-linkedin">
+          <div class="kpi-icon"><i class="fab fa-linkedin-in"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">LinkedIn Connections</p>
+            <h2 class="kpi-value" data-target="45200">0</h2>
+            <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 12.7% this month</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-reach">
+          <div class="kpi-icon"><i class="fas fa-bullhorn"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">Total Reach</p>
+            <h2 class="kpi-value" data-target="2480000">0</h2>
+            <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 18.5% this month</span>
+          </div>
+        </div>
+        <div class="kpi-card kpi-engagement">
+          <div class="kpi-icon"><i class="fas fa-heart"></i></div>
+          <div class="kpi-info">
+            <p class="kpi-label">Avg. Engagement Rate</p>
+            <h2 class="kpi-value" id="engagementKpi">0%</h2>
+            <span class="kpi-change positive"><i class="fas fa-arrow-up"></i> 2.4% this month</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Charts Row 1 -->
+      <div class="charts-row" id="followers">
+        <!-- Followers Growth Chart -->
+        <div class="chart-card chart-large">
+          <div class="chart-header">
+            <div>
+              <h3>Followers Growth</h3>
+              <p>Monthly follower count across platforms</p>
+            </div>
+            <div class="chart-actions">
+              <button class="chart-btn active" data-chart="followers" data-type="line">Line</button>
+              <button class="chart-btn" data-chart="followers" data-type="bar">Bar</button>
+            </div>
+          </div>
+          <canvas id="followersChart"></canvas>
+        </div>
+
+        <!-- Engagement Rate Donut -->
+        <div class="chart-card chart-small" id="engagement">
+          <div class="chart-header">
+            <div>
+              <h3>Engagement Breakdown</h3>
+              <p>By interaction type</p>
+            </div>
+          </div>
+          <canvas id="engagementDonut"></canvas>
+          <div class="donut-legend">
+            <div class="legend-item"><span class="dot dot-likes"></span>Likes <strong>42%</strong></div>
+            <div class="legend-item"><span class="dot dot-comments"></span>Comments <strong>18%</strong></div>
+            <div class="legend-item"><span class="dot dot-shares"></span>Shares <strong>25%</strong></div>
+            <div class="legend-item"><span class="dot dot-saves"></span>Saves <strong>15%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row 2 -->
+      <div class="charts-row" id="posts">
+        <!-- Post Performance -->
+        <div class="chart-card chart-medium">
+          <div class="chart-header">
+            <div>
+              <h3>Post Performance</h3>
+              <p>Impressions vs Engagements per post type</p>
+            </div>
+          </div>
+          <canvas id="postPerformanceChart"></canvas>
+        </div>
+
+        <!-- Engagement Rate Line -->
+        <div class="chart-card chart-medium">
+          <div class="chart-header">
+            <div>
+              <h3>Engagement Rate Trend</h3>
+              <p>Weekly engagement rate (%)</p>
+            </div>
+          </div>
+          <canvas id="engagementRateChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Platform Comparison -->
+      <div class="charts-row" id="platforms">
+        <div class="chart-card chart-full">
+          <div class="chart-header">
+            <div>
+              <h3>Platform Comparison</h3>
+              <p>Reach, Impressions, Engagement & Clicks across all platforms</p>
+            </div>
+            <div class="platform-tabs">
+              <button class="platform-tab active" data-metric="all">All Metrics</button>
+              <button class="platform-tab" data-metric="reach">Reach</button>
+              <button class="platform-tab" data-metric="engagement">Engagement</button>
+            </div>
+          </div>
+          <canvas id="platformCompareChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Top Posts Table + Audience Demographics -->
+      <div class="charts-row">
+
+        <!-- Top Posts Table -->
+        <div class="chart-card table-card">
+          <div class="chart-header">
+            <div>
+              <h3>Top Performing Posts</h3>
+              <p>Ranked by total engagement</p>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="posts-table">
+              <thead>
+                <tr>
+                  <th>Post</th>
+                  <th>Platform</th>
+                  <th>Reach</th>
+                  <th>Likes</th>
+                  <th>Comments</th>
+                  <th>Eng. Rate</th>
+                  <th>Trend</th>
+                </tr>
+              </thead>
+              <tbody id="postsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Audience Demographics -->
+        <div class="chart-card chart-small">
+          <div class="chart-header">
+            <div>
+              <h3>Audience Age Groups</h3>
+              <p>Demographic breakdown</p>
+            </div>
+          </div>
+          <canvas id="demographicsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Best Posting Times Heatmap -->
+      <div class="charts-row">
+        <div class="chart-card chart-full">
+          <div class="chart-header">
+            <div>
+              <h3>Best Posting Times</h3>
+              <p>Average engagement score by day & hour</p>
+            </div>
+          </div>
+          <div class="heatmap-container" id="heatmapContainer"></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
